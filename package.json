@@ -1,0 +1,23 @@
+{
+  "name": "tool-browser-ctl",
+  "version": "1.0.0",
+  "description": "Drive a locally running Chrome over the DevTools protocol: importable Node API, Python client, and CLI.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "bin": {
+    "browser-ctl": "bin/browser-ctl.js"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "py/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
