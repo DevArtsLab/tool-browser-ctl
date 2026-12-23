@@ -75,7 +75,7 @@ async function main() {
   try {
     const out = await run(ctl, cmd, rest);
     if (out === undefined) { console.log(USAGE); return; }
-    if (json) console.log(JSON.stringify(out));
+    if (json) console.log(JSON.stringify(out ?? null));
     else print(cmd, out, rest);
   } finally {
     await ctl.close();

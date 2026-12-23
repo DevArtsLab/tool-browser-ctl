@@ -37,4 +37,6 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh pr merge -R "$REPO" "$PR" --squash --delete-branch
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh pr merge -R "$REPO" "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"

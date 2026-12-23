@@ -14,6 +14,7 @@ Agent conventions: [AGENTS.md](AGENTS.md).
 
 ```bash
 pnpm install
+pnpm link --global
 ```
 
 Chrome must run with `--remote-debugging-port=9222`.

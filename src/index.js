@@ -8,11 +8,12 @@ const DEFAULT_CDP = "http://localhost:9222";
 class BrowserCtl {
   constructor(browser) {
     this._browser = browser;
+    this._activePageIndex = null;
   }
 
   static async connect(cdpUrl) {
     const endpoint = cdpUrl || process.env.BROWSER_CDP_URL || DEFAULT_CDP;
-    const browser = await chromium.connectOverCDP(endpoint);
+    const browser = await chromium.connectOverCDP(endpoint, { noDefaults: true });
     return new BrowserCtl(browser);
   }
 
@@ -27,7 +28,11 @@ class BrowserCtl {
   }
 
   get _page() {
-    const page = this._pages.at(-1);
+    const pages = this._pages;
+    if (this._activePageIndex !== null && pages[this._activePageIndex]) {
+      return pages[this._activePageIndex];
+    }
+    const page = pages.at(-1);
     if (!page) throw new Error("no open tab");
     return page;
   }
@@ -41,7 +46,11 @@ class BrowserCtl {
   }
 
   async focus(index) {
-    const page = this._pages[Number(index) ?? this._pages.length - 1];
+    const pages = this._pages;
+    const targetIndex = index === undefined || index === null ? pages.length - 1 : Number(index);
+    const page = pages[targetIndex];
+    if (!page) throw new Error(`tab ${index} not found`);
+    this._activePageIndex = targetIndex;
     await page.bringToFront();
     return page.url();
   }
